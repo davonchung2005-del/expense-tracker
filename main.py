@@ -32,23 +32,24 @@ load_expenses()
 
 
 #Ask for new expenses until the user types "stop"
-while True:
-    description = input("What did you buy? (stop to quit) ").lower().strip()
-    if description == "stop":
-        break
-    category = input("Which category? ").lower().strip()
-
+def add_expenses():
     while True:
-        try:
-            amount = float(input("How much did it cost? "))
+        description = input("What did you buy? (stop to quit) ").lower().strip()
+        if description == "stop":
             break
-        except ValueError:
-            print("The amount is invalid")
-    descriptions.append(description)
-    categories.append(category)
-    amounts.append(amount)
-    dates.append(str(date.today()))
-    
+        category = input("Which category? ").lower().strip()
+
+        while True:
+            try:
+                amount = float(input("How much did it cost? "))
+                break
+            except ValueError:
+                print("The amount is invalid")
+        descriptions.append(description)
+        categories.append(category)
+        amounts.append(amount)
+        dates.append(str(date.today()))
+add_expenses()
 
 #Save all expenses (overwrites the file)
 def save_expenses():
