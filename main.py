@@ -3,13 +3,14 @@ from datetime import datetime
 import csv
 
 #One list per piece of information; same index = same expense
-descriptions = []
-amounts = []
-categories = []
-dates = []
+
 
 #Load saved expenses (skip if the file doesn't exist yet)
 def load_expenses():
+    descriptions = []
+    amounts = []
+    categories = []
+    dates = []
     try:
         with open("expenses.csv", "r", newline="") as file:
             reader = csv.reader(file)
@@ -28,7 +29,8 @@ def load_expenses():
                 dates.append(parts[3])
     except FileNotFoundError:
         pass
-load_expenses()
+    return descriptions, amounts, categories, dates
+descriptions, amounts, categories, dates = load_expenses()
 
 
 #Ask for new expenses until the user types "stop"
