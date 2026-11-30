@@ -6,7 +6,7 @@ A command-line Python program that records your expenses, shows totals per categ
 - Add expenses with a description, category and amount (today's date is added automatically)
 - See totals per category, all expenses and the overall total
 - View the expenses and total for a chosen month
-- Asks again after an invalid amount or month
+- Asks again after an invalid amount (not numbers, negative numbers) or month
 - Skips damaged lines in the CSV file with a warning (removed on the next save)
 
 ## How to run
@@ -45,7 +45,6 @@ Enter a month (YYYY-MM) for a monthly overview or 'stop' to exit: stop
 - Using Git and GitHub to commit changes step by step
 
 ## Known limitations
-- Negative amounts are accepted
 - Dates in the CSV file are not checked when loading
 - Expenses cannot be edited or deleted from the program
 

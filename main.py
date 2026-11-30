@@ -44,7 +44,10 @@ def add_expenses(descriptions, amounts, categories, dates):
         while True:
             try:
                 amount = float(input("How much did it cost? "))
-                break
+                if amount <= 0:
+                    print("The amount is invalid")
+                else:
+                    break
             except ValueError:
                 print("The amount is invalid")
         descriptions.append(description)
