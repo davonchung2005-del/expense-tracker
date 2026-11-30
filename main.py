@@ -76,12 +76,13 @@ def show_category_totals():
 show_category_totals()
 
 #Show every expense and the overall total
-print("Your expenses:")
-for i in range(len(descriptions)):
-    print(f"{dates[i]} {descriptions[i]} ({categories[i]}): {amounts[i]:.2f} €")
+def show_all_expenses():
+    print("Your expenses:")
+    for i in range(len(descriptions)):
+        print(f"{dates[i]} {descriptions[i]} ({categories[i]}): {amounts[i]:.2f} €")
 
-print(f"Total: {sum(amounts):.2f} €")
-
+    print(f"Total: {sum(amounts):.2f} €")
+show_all_expenses()
 
 #Monthly overview
 while True:
