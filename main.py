@@ -32,7 +32,7 @@ load_expenses()
 
 
 #Ask for new expenses until the user types "stop"
-def add_expenses():
+def add_expenses(descriptions, amounts, categories, dates):
     while True:
         description = input("What did you buy? (stop to quit) ").lower().strip()
         if description == "stop":
@@ -49,7 +49,7 @@ def add_expenses():
         categories.append(category)
         amounts.append(amount)
         dates.append(str(date.today()))
-add_expenses()
+add_expenses(descriptions, amounts, categories, dates)
 
 #Save all expenses (overwrites the file)
 def save_expenses(descriptions, categories, amounts, dates):
