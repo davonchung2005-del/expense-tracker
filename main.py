@@ -85,25 +85,27 @@ def show_all_expenses():
 show_all_expenses()
 
 #Monthly overview
-while True:
-    month = input("Enter a month (YYYY-MM) for a monthly overview or 'stop' to exit: ").strip().lower()
-    if month == "stop":
-        break
-    try:
-        datetime.strptime(month, "%Y-%m")
-    except ValueError:
-        print("invalid")
-        continue
-    if len(month) != 7:
-        print("invalid")
-        continue
+def show_monthly_overview():
+    while True:
+        month = input("Enter a month (YYYY-MM) for a monthly overview or 'stop' to exit: ").strip().lower()
+        if month == "stop":
+            break
+        try:
+            datetime.strptime(month, "%Y-%m")
+        except ValueError:
+            print("invalid")
+            continue
+        if len(month) != 7:
+            print("invalid")
+            continue
 
-    total = 0
-    for i in range(len(dates)):
-        if dates[i][0:7] == month:
-            print(f"{dates[i]} {descriptions[i]} ({categories[i]}): {amounts[i]:.2f} €")
-            total += amounts[i]
-    print(f"Total: {total:.2f} €")
+        total = 0
+        for i in range(len(dates)):
+            if dates[i][0:7] == month:
+                print(f"{dates[i]} {descriptions[i]} ({categories[i]}): {amounts[i]:.2f} €")
+                total += amounts[i]
+        print(f"Total: {total:.2f} €")
+show_monthly_overview()
 
 
 
