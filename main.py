@@ -33,7 +33,7 @@ load_expenses()
 
 #Ask for new expenses until the user types "stop"
 while True:
-    description = input("What did you buy? (stop to quit)").lower().strip()
+    description = input("What did you buy? (stop to quit) ").lower().strip()
     if description == "stop":
         break
     category = input("Which category? ").lower().strip()
@@ -51,12 +51,14 @@ while True:
     
 
 #Save all expenses (overwrites the file)
-with open("expenses.csv", "w", newline="") as file:
-    writer = csv.writer(file)
-    for i in range(len(descriptions)):
-        writer.writerow([descriptions[i], categories[i], amounts[i], dates[i]])
+def save_expenses():
+    with open("expenses.csv", "w", newline="") as file:
+        writer = csv.writer(file)
+        for i in range(len(descriptions)):
+            writer.writerow([descriptions[i], categories[i], amounts[i], dates[i]])
+save_expenses()
 
-#Create a string total of 0 for each category
+#Create a dictionary of 0 for each category
 totals = {}
 for category in categories:
     if not category in totals:
