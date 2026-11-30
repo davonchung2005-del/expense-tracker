@@ -9,24 +9,27 @@ categories = []
 dates = []
 
 #Load saved expenses (skip if the file doesn't exist yet)
-try:
-    with open("expenses.csv", "r", newline="") as file:
-        reader = csv.reader(file)
-        for parts in reader:
-            if len(parts) != 4:
-                print("Warning: broken line skipped, it will be removed when saving:", parts)
-                continue
-            try:
-                amount = float(parts[2])
-            except ValueError:
-                print("Warning: line will be deleted when saving:", parts)
-                continue
-            amounts.append(amount)
-            descriptions.append(parts[0])
-            categories.append(parts[1])
-            dates.append(parts[3])
-except FileNotFoundError:
-    pass
+def load_expenses():
+    try:
+        with open("expenses.csv", "r", newline="") as file:
+            reader = csv.reader(file)
+            for parts in reader:
+                if len(parts) != 4:
+                    print("Warning: broken line skipped, it will be removed when saving:", parts)
+                    continue
+                try:
+                    amount = float(parts[2])
+                except ValueError:
+                    print("Warning: line will be deleted when saving:", parts)
+                    continue
+                amounts.append(amount)
+                descriptions.append(parts[0])
+                categories.append(parts[1])
+                dates.append(parts[3])
+    except FileNotFoundError:
+        pass
+load_expenses()
+
 
 #Ask for new expenses until the user types "stop"
 while True:
