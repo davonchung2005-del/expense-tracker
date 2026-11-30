@@ -52,12 +52,12 @@ def add_expenses():
 add_expenses()
 
 #Save all expenses (overwrites the file)
-def save_expenses():
+def save_expenses(descriptions, categories, amounts, dates):
     with open("expenses.csv", "w", newline="") as file:
         writer = csv.writer(file)
         for i in range(len(descriptions)):
             writer.writerow([descriptions[i], categories[i], amounts[i], dates[i]])
-save_expenses()
+save_expenses(descriptions, categories, amounts, dates)
 
 #Create a dictionary of 0 for each category
 def show_category_totals(categories, amounts):
