@@ -86,7 +86,7 @@ def show_all_expenses(dates, descriptions, categories, amounts):
 show_all_expenses(dates, descriptions, categories, amounts)
 
 #Monthly overview
-def show_monthly_overview():
+def show_monthly_overview(dates, descriptions, categories, amounts):
     while True:
         month = input("Enter a month (YYYY-MM) for a monthly overview or 'stop' to exit: ").strip().lower()
         if month == "stop":
@@ -106,7 +106,7 @@ def show_monthly_overview():
                 print(f"{dates[i]} {descriptions[i]} ({categories[i]}): {amounts[i]:.2f} €")
                 total += amounts[i]
         print(f"Total: {total:.2f} €")
-show_monthly_overview()
+show_monthly_overview(dates, descriptions, categories, amounts)
 
 
 
