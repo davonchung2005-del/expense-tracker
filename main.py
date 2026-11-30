@@ -60,7 +60,7 @@ def save_expenses():
 save_expenses()
 
 #Create a dictionary of 0 for each category
-def show_category_totals():
+def show_category_totals(categories, amounts):
     totals = {}
     for category in categories:
         if not category in totals:
@@ -74,7 +74,7 @@ def show_category_totals():
     print("Totals per category:")
     for category in totals:
         print(f"{category}: {totals[category]:.2f} €")
-show_category_totals()
+show_category_totals(categories, amounts)
 
 #Show every expense and the overall total
 def show_all_expenses():
