@@ -88,6 +88,13 @@ def show_all_expenses(dates, descriptions, categories, amounts):
 
     print(f"Total: {sum(amounts):.2f} €")
 
+def calculate_monthly_total(dates, amounts, month):
+    total = 0
+    for i in range(len(dates)):
+        if dates[i][0:7] == month:
+            total += amounts[i]
+    return total
+
 #Monthly overview
 def show_monthly_overview(dates, descriptions, categories, amounts):
     while True:
@@ -103,11 +110,11 @@ def show_monthly_overview(dates, descriptions, categories, amounts):
             print("invalid")
             continue
 
-        total = 0
         for i in range(len(dates)):
             if dates[i][0:7] == month:
                 print(f"{dates[i]} {descriptions[i]} ({categories[i]}): {amounts[i]:.2f} €")
-                total += amounts[i]
+
+        total = calculate_monthly_total(dates, amounts, month)
         print(f"Total: {total:.2f} €")
 
 if __name__ == "__main__":
