@@ -19,7 +19,7 @@ python3 main.py
 ```
 
 ## How to run the tests
-The tests check that the totals per category are calculated correctly, both for several expenses and when there are no expenses yet.
+The tests check the totals per category (with several expenses and with none) and the total for a chosen month.
 
 ```
 python3 test_main.py
