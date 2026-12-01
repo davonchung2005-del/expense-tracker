@@ -18,8 +18,16 @@ cd expense-tracker
 python3 main.py
 ```
 
-## Example
+## How to run the tests
+The tests check that the totals per category are calculated correctly, both for several expenses and when there are no expenses yet.
 
+```
+python3 test_main.py
+```
+
+If nothing is printed, all tests passed. If a test fails, Python shows an `AssertionError` with the line number.
+
+## Example
 ```
 What did you buy? (stop to quit) coffee
 Which category? food
@@ -43,6 +51,7 @@ Enter a month (YYYY-MM) for a monthly overview or 'stop' to exit: stop
 - Saving and loading data with the `csv` module
 - Handling wrong input with `try`/`except`
 - Using Git and GitHub to commit changes step by step
+- Writing simple tests with `assert`, including an edge case
 
 ## Known limitations
 - Zero or negative amounts written directly in expenses.csv still load
