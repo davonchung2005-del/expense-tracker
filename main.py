@@ -65,18 +65,20 @@ def save_expenses(descriptions, categories, amounts, dates):
 save_expenses(descriptions, categories, amounts, dates)
 
 #Create a dictionary of 0 for each category
-def show_category_totals(categories, amounts):
+def calculate_category_totals(categories, amounts):
     totals = {}
     for category in categories:
         if not category in totals:
             totals[category] = 0
-
-    #Add each amount to its category
+     #Add each amount to its category
     for i in range(len(categories)):
         totals[categories[i]] += amounts[i]
+    return totals
 
+def show_category_totals(categories, amounts):
     #Show totals per category
     print("Totals per category:")
+    totals = calculate_category_totals(categories, amounts)
     for category in totals:
         print(f"{category}: {totals[category]:.2f} €")
 show_category_totals(categories, amounts)

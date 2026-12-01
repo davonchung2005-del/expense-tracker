@@ -45,6 +45,7 @@ Enter a month (YYYY-MM) for a monthly overview or 'stop' to exit: stop
 - Using Git and GitHub to commit changes step by step
 
 ## Known limitations
+- Zero or negative amounts written directly in expenses.csv still load
 - Dates in the CSV file are not checked when loading
 - Expenses cannot be edited or deleted from the program
 
