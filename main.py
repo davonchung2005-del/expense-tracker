@@ -30,7 +30,6 @@ def load_expenses():
     except FileNotFoundError:
         pass
     return descriptions, amounts, categories, dates
-descriptions, amounts, categories, dates = load_expenses()
 
 
 #Ask for new expenses until the user types "stop"
@@ -54,7 +53,7 @@ def add_expenses(descriptions, amounts, categories, dates):
         categories.append(category)
         amounts.append(amount)
         dates.append(str(date.today()))
-add_expenses(descriptions, amounts, categories, dates)
+
 
 #Save all expenses (overwrites the file)
 def save_expenses(descriptions, categories, amounts, dates):
@@ -62,7 +61,6 @@ def save_expenses(descriptions, categories, amounts, dates):
         writer = csv.writer(file)
         for i in range(len(descriptions)):
             writer.writerow([descriptions[i], categories[i], amounts[i], dates[i]])
-save_expenses(descriptions, categories, amounts, dates)
 
 #Create a dictionary of 0 for each category
 def calculate_category_totals(categories, amounts):
@@ -81,7 +79,6 @@ def show_category_totals(categories, amounts):
     totals = calculate_category_totals(categories, amounts)
     for category in totals:
         print(f"{category}: {totals[category]:.2f} €")
-show_category_totals(categories, amounts)
 
 #Show every expense and the overall total
 def show_all_expenses(dates, descriptions, categories, amounts):
@@ -90,7 +87,6 @@ def show_all_expenses(dates, descriptions, categories, amounts):
         print(f"{dates[i]} {descriptions[i]} ({categories[i]}): {amounts[i]:.2f} €")
 
     print(f"Total: {sum(amounts):.2f} €")
-show_all_expenses(dates, descriptions, categories, amounts)
 
 #Monthly overview
 def show_monthly_overview(dates, descriptions, categories, amounts):
@@ -113,7 +109,11 @@ def show_monthly_overview(dates, descriptions, categories, amounts):
                 print(f"{dates[i]} {descriptions[i]} ({categories[i]}): {amounts[i]:.2f} €")
                 total += amounts[i]
         print(f"Total: {total:.2f} €")
-show_monthly_overview(dates, descriptions, categories, amounts)
 
-
-
+if __name__ == "__main__":
+    descriptions, amounts, categories, dates = load_expenses()
+    add_expenses(descriptions, amounts, categories, dates)
+    save_expenses(descriptions, categories, amounts, dates)
+    show_category_totals(categories, amounts)
+    show_all_expenses(dates, descriptions, categories, amounts)
+    show_monthly_overview(dates, descriptions, categories, amounts)
